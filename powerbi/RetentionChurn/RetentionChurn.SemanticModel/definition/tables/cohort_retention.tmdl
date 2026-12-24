@@ -1,0 +1,48 @@
+table cohort_retention
+
+	column cohort_month
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: cohort_month
+
+	column months_since
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: months_since
+
+	column cohort_size
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: cohort_size
+
+	column active_customers
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: active_customers
+
+	column retention_rate
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		sourceColumn: retention_rate
+
+	column is_left_censored
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_left_censored
+
+	column is_partial_month
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_partial_month
+
+	partition cohort_retention = m
+		mode: import
+		source =
+				// cohort_retention: source data/processed/cohort_retention.parquet (column types are preserved from Parquet)
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "cohort_retention.parquet"))
+				in
+				    Source
+

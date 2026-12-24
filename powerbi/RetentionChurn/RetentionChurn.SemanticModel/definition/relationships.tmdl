@@ -1,0 +1,19 @@
+relationship 391e8092-2ebd-557f-dfaf-70f073811ec6
+	fromColumn: fact_sales.invoice_date
+	toColumn: dim_date.date
+
+relationship f4d048f8-a016-2385-daf4-80faa56841f1
+	fromColumn: fact_sales.customer_id
+	toColumn: dim_customer.customer_id
+
+relationship 472cdb34-cdb8-902c-641d-ceed8dac3140
+	fromColumn: fact_sales.stock_code
+	toColumn: dim_product.stock_code
+
+relationship a8b4a232-4773-6447-ec06-cf172cadb8af
+	fromColumn: fact_cancellations.invoice_date
+	toColumn: dim_date.date
+
+relationship d6d2bd7f-534e-d569-baf5-e6f0b56fab6f
+	fromColumn: fact_cancellations.customer_id
+	toColumn: dim_customer.customer_id

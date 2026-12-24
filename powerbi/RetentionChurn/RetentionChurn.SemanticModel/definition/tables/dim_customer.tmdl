@@ -1,0 +1,127 @@
+table dim_customer
+
+	column customer_id
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column country
+		dataType: string
+		summarizeBy: none
+		sourceColumn: country
+
+	column is_uk
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: is_uk
+
+	column first_purchase_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: first_purchase_date
+
+	column last_purchase_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: last_purchase_date
+
+	column cohort_month
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: cohort_month
+
+	column lifetime_orders
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: lifetime_orders
+
+	column lifetime_gross_revenue
+		dataType: double
+		formatString: £#,0.00;(£#,0.00);£#,0.00
+		summarizeBy: none
+		sourceColumn: lifetime_gross_revenue
+
+	column lifetime_cancelled
+		dataType: double
+		formatString: £#,0.00;(£#,0.00);£#,0.00
+		summarizeBy: none
+		sourceColumn: lifetime_cancelled
+
+	column lifetime_revenue
+		dataType: double
+		formatString: £#,0.00;(£#,0.00);£#,0.00
+		summarizeBy: none
+		sourceColumn: lifetime_revenue
+
+	column recency_days_at_end
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: recency_days_at_end
+
+	column rfm_segment
+		dataType: string
+		summarizeBy: none
+		sourceColumn: rfm_segment
+
+	column rfm_r
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: rfm_r
+
+	column rfm_f
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: rfm_f
+
+	column rfm_m
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: rfm_m
+
+	column orders_365
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: orders_365
+
+	column net_revenue_365
+		dataType: double
+		formatString: £#,0.00;(£#,0.00);£#,0.00
+		summarizeBy: none
+		sourceColumn: net_revenue_365
+
+	column churn_probability
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		sourceColumn: churn_probability
+
+	column risk_band
+		dataType: string
+		summarizeBy: none
+		sourceColumn: risk_band
+		sortByColumn: risk_band_order
+
+	column risk_band_order
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: risk_band_order
+
+	column revenue_at_risk_estimate
+		dataType: double
+		formatString: £#,0.00;(£#,0.00);£#,0.00
+		summarizeBy: none
+		sourceColumn: revenue_at_risk_estimate
+
+	partition dim_customer = m
+		mode: import
+		source =
+				// dim_customer: source data/processed/dim_customer.parquet (column types are preserved from Parquet)
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dim_customer.parquet"))
+				in
+				    Source
+

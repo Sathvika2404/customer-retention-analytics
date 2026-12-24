@@ -1,0 +1,100 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "4eb84479baf512913908",
+  "position": {
+    "x": 24,
+    "y": 540,
+    "z": 42,
+    "height": 140,
+    "width": 1232,
+    "tabOrder": 42
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Segment rules (quintile scores 1–5, 5 = best)",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#0B1F3A",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Champions: R ≥ 4 and F ≥ 4 · Loyal: R ≥ 3 and F ≥ 3 · New or promising: R ≥ 4, F ≤ 2 · At risk: R ≤ 2 and F ≥ 3 · Needs attention: R = 3 · Hibernating: the rest.",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#0B1F3A"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "At risk is the segment to act on first: 645 customers who used to order often (3.3 orders on average) but haven't ordered for a median 121 days, worth £0.80M in the last year.",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#0B1F3A"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Right-click a customer anywhere in the report and choose Drill through → Customer Detail.",
+                    "textStyle": {
+                      "fontSize": "8.5pt",
+                      "color": "#5B6B82",
+                      "fontStyle": "italic"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

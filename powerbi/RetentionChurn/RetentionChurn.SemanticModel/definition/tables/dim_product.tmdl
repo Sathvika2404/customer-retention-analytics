@@ -1,0 +1,27 @@
+table dim_product
+
+	column stock_code
+		dataType: string
+		summarizeBy: none
+		sourceColumn: stock_code
+
+	column product_description
+		dataType: string
+		summarizeBy: none
+		sourceColumn: product_description
+
+	column median_unit_price
+		dataType: double
+		formatString: £#,0.00;(£#,0.00);£#,0.00
+		summarizeBy: none
+		sourceColumn: median_unit_price
+
+	partition dim_product = m
+		mode: import
+		source =
+				// dim_product: source data/processed/dim_product.parquet (column types are preserved from Parquet)
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dim_product.parquet"))
+				in
+				    Source
+

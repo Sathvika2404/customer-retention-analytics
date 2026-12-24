@@ -1,0 +1,133 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "1ab7657e23ae52d399ac",
+  "position": {
+    "x": 24,
+    "y": 498,
+    "z": 43,
+    "height": 190,
+    "width": 1232,
+    "tabOrder": 43
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Key findings (validated against SQL and Python)",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#0B1F3A",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "1. Retention is the business: 81% of repeat orders arrive within 90 days, yet only 21% of new customers order again in their first month after acquisition, and 18% are still active in month 12.",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#0B1F3A"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "2. Customers who place a second order within 90 days spend 3.1× more in their first year (£2,539 vs £817 on average). Converting the first-time buyer is the highest-value moment.",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#0B1F3A"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "3. Value is concentrated: the top 10% of customers produce 63% of net revenue, and the Champions segment (26% of active customers) produces 68% of last-12-month revenue.",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#0B1F3A"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "4. The churn model ranks customers well (ROC AUC 0.77) but is statistically tied with a simple RFM score; RFM is the practical choice for weekly retention lists.",
+                    "textStyle": {
+                      "fontSize": "10.5pt",
+                      "color": "#0B1F3A"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "The year slicer filters cards and charts. Churn = no order in the next 90 days (inferred, not a cancelled contract).",
+                    "textStyle": {
+                      "fontSize": "8.5pt",
+                      "color": "#5B6B82",
+                      "fontStyle": "italic"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

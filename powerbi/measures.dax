@@ -1,0 +1,89 @@
+// =============================================================================
+// DAX measure library: Customer Retention & Churn (UCI Online Retail II)
+// Loaded into the native report (powerbi/RetentionChurn/) by powerbi/build_pbip.py.
+// Each measure mirrors a SQL or Python definition (named in comments) and is checked
+// against it by powerbi/reconciliation/ (see KPI_RECONCILIATION_CHECKLIST.md).
+// Revenue = gross purchase value in GBP (quantity × unit price) of valid product lines.
+// Net revenue (customer value) = purchases − cancellations.
+// =============================================================================
+
+
+// ---------------------------------------------------------------- [1 Sales]
+Revenue = SUM ( fact_sales[revenue] )
+Orders = DISTINCTCOUNT ( fact_sales[invoice] )
+Average Order Value = DIVIDE ( [Revenue], [Orders] )
+// DISTINCTCOUNTNOBLANK: guest lines have a blank customer_id, which DISTINCTCOUNT would count as one customer.
+Active Customers = DISTINCTCOUNTNOBLANK ( fact_sales[customer_id] )
+Known Customer Revenue = CALCULATE ( [Revenue], NOT ISBLANK ( fact_sales[customer_id] ) )
+Guest Revenue Share = DIVIDE ( [Revenue] - [Known Customer Revenue], [Revenue] )
+Cancelled Value = SUM ( fact_cancellations[cancelled_amount] )
+Cancellation Rate = DIVIDE ( [Cancelled Value], [Revenue] )
+
+// ---------------------------------------------------------------- [2 Time intelligence]
+// Like-for-like prior period. The data ends on 9 Dec 2011, so "2011" is a partial year. In testing,
+// SAMEPERIODLASTYEAR returned the whole of 2010 for it (YoY +1.0% instead of +5.2%, reconciliation C04), so
+// the window is built explicitly: the same dates one year earlier, capped at the last date with sales.
+Last Sales Date = CALCULATE ( MAX ( fact_sales[invoice_date] ), REMOVEFILTERS () )
+Revenue PY =
+    VAR d0 = MIN ( dim_date[date] )
+    VAR d1 = MIN ( MAX ( dim_date[date] ), [Last Sales Date] )
+    RETURN CALCULATE ( [Revenue], DATESBETWEEN ( dim_date[date], EDATE ( d0, -12 ), EDATE ( d1, -12 ) ) )
+Revenue YoY % = DIVIDE ( [Revenue] - [Revenue PY], [Revenue PY] )
+Active Customers PY =
+    VAR d0 = MIN ( dim_date[date] )
+    VAR d1 = MIN ( MAX ( dim_date[date] ), [Last Sales Date] )
+    RETURN CALCULATE ( [Active Customers], DATESBETWEEN ( dim_date[date], EDATE ( d0, -12 ), EDATE ( d1, -12 ) ) )
+Revenue YTD = TOTALYTD ( [Revenue], dim_date[date] )
+
+// ---------------------------------------------------------------- [3 Acquisition]
+// a01: a customer is new in the month of their first purchase.
+// dim_customer is not filtered by dates (relationships run dimension → fact), so the date range is applied here.
+New Customers =
+    VAR d0 = MIN ( dim_date[date] )
+    VAR d1 = MAX ( dim_date[date] )
+    RETURN COUNTROWS ( FILTER ( dim_customer, dim_customer[first_purchase_date] >= d0 && dim_customer[first_purchase_date] <= d1 ) )
+Returning Customers = [Active Customers] - [New Customers]
+Returning Customer Share = DIVIDE ( [Returning Customers], [Active Customers] )
+
+// ---------------------------------------------------------------- [4 Customer value]
+Customers = COUNTROWS ( dim_customer )
+Repeat Customer Rate = DIVIDE ( COUNTROWS ( FILTER ( dim_customer, dim_customer[lifetime_orders] > 1 ) ), [Customers] )
+Net Customer Revenue = SUM ( dim_customer[lifetime_revenue] )
+Net Revenue per Customer = DIVIDE ( [Net Customer Revenue], [Customers] )
+// a05: segments cover customers who ordered in the last 365 days; revenue is net of cancellations.
+// KEEPFILTERS: a plain filter here would replace the visual's segment filter and show the total on every row
+// (reconciliation C20 caught this).
+Segment Customers = CALCULATE ( [Customers], KEEPFILTERS ( dim_customer[rfm_segment] <> "7 Inactive > 365 days" ) )
+Segment Net Revenue 365 = SUM ( dim_customer[net_revenue_365] )
+Segment Revenue Share =
+    DIVIDE ( [Segment Net Revenue 365], CALCULATE ( [Segment Net Revenue 365], REMOVEFILTERS ( dim_customer[rfm_segment] ) ) )
+Segment Customer Share =
+    DIVIDE ( [Segment Customers], CALCULATE ( [Segment Customers], REMOVEFILTERS ( dim_customer[rfm_segment] ) ) )
+
+// ---------------------------------------------------------------- [5 Retention]
+// a02: retention = active customers in month k ÷ cohort size. The 2009-12 cohort (left-censored) and the
+// partial December 2011 are excluded by the visuals' filters, as in the SQL headline figures.
+Retention Rate = DIVIDE ( SUM ( cohort_retention[active_customers] ), SUM ( cohort_retention[cohort_size] ) )
+Retention M1 = CALCULATE ( [Retention Rate], cohort_retention[months_since] = 1, cohort_retention[is_left_censored] = FALSE (), cohort_retention[is_partial_month] = FALSE () )
+Retention M3 = CALCULATE ( [Retention Rate], cohort_retention[months_since] = 3, cohort_retention[is_left_censored] = FALSE (), cohort_retention[is_partial_month] = FALSE () )
+Retention M6 = CALCULATE ( [Retention Rate], cohort_retention[months_since] = 6, cohort_retention[is_left_censored] = FALSE (), cohort_retention[is_partial_month] = FALSE () )
+Retention M12 = CALCULATE ( [Retention Rate], cohort_retention[months_since] = 12, cohort_retention[is_left_censored] = FALSE (), cohort_retention[is_partial_month] = FALSE () )
+
+// ---------------------------------------------------------------- [6 Churn risk]
+// python/churn_model.py: scores at 2011-12-09 for customers active in the last 365 days.
+// Probabilities run high in peak season (see Model Evaluation); use them to rank customers.
+Scored Customers = COUNTROWS ( FILTER ( dim_customer, NOT ISBLANK ( dim_customer[churn_probability] ) ) )
+High Risk Customers = CALCULATE ( [Customers], dim_customer[risk_band] = "High (>60%)" )
+High Risk Share = DIVIDE ( [High Risk Customers], [Scored Customers] )
+Average Churn Probability = AVERAGE ( dim_customer[churn_probability] )
+// Estimate, not an observed loss: probability × the customer's average 90-day net revenue over the last year.
+Revenue at Risk (estimate) = SUM ( dim_customer[revenue_at_risk_estimate] )
+Scored Net Revenue 365 = CALCULATE ( SUM ( dim_customer[net_revenue_365] ), NOT ISBLANK ( dim_customer[churn_probability] ) )
+
+// ---------------------------------------------------------------- [7 Model evaluation]
+ROC AUC = MAX ( model_performance[roc_auc] )
+PR AUC = MAX ( model_performance[pr_auc] )
+Lift Top 20% = MAX ( model_performance[lift_top20] )
+Observed Churn Rate = AVERAGE ( churn_by_frequency_band[churn_rate] )
+Predicted Churn (decile) = AVERAGE ( calibration_deciles[mean_predicted] )
+Observed Churn (decile) = AVERAGE ( calibration_deciles[observed_churn] )

@@ -1,0 +1,46 @@
+table churn_by_frequency_band
+
+	column orders_365_band
+		dataType: string
+		summarizeBy: none
+		sourceColumn: orders_365_band
+		sortByColumn: band_order
+
+	column customers
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: customers
+
+	column churn_rate
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		sourceColumn: churn_rate
+
+	column band_order
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: band_order
+
+	column ci_low
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		sourceColumn: ci_low
+
+	column ci_high
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: none
+		sourceColumn: ci_high
+
+	partition churn_by_frequency_band = m
+		mode: import
+		source =
+				// churn_by_frequency_band: source data/processed/churn_by_frequency_band.parquet (column types are preserved from Parquet)
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "churn_by_frequency_band.parquet"))
+				in
+				    Source
+

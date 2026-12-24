@@ -1,0 +1,272 @@
+[
+  {
+    "id": "C01",
+    "label": "Revenue, all data",
+    "measure": "Revenue",
+    "expected": 19643861.637,
+    "tolerance": 0.01,
+    "kind": "gbp",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Revenue]))"
+  },
+  {
+    "id": "C02",
+    "label": "Revenue 2010",
+    "measure": "Revenue",
+    "expected": 9374379.514,
+    "tolerance": 0.01,
+    "kind": "gbp",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Revenue], dim_date[year] = 2010))"
+  },
+  {
+    "id": "C03",
+    "label": "Revenue 2011 (to 9 Dec)",
+    "measure": "Revenue",
+    "expected": 9471580.963,
+    "tolerance": 0.01,
+    "kind": "gbp",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Revenue], dim_date[year] = 2011))"
+  },
+  {
+    "id": "C04",
+    "label": "Revenue YoY % 2011 (same period)",
+    "measure": "Revenue YoY %",
+    "expected": 0.051609635118475605,
+    "tolerance": 1e-09,
+    "kind": "pct",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Revenue YoY %], dim_date[year] = 2011))"
+  },
+  {
+    "id": "C05",
+    "label": "Orders 2010",
+    "measure": "Orders",
+    "expected": 19627.0,
+    "tolerance": 0,
+    "kind": "count",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Orders], dim_date[year] = 2010))"
+  },
+  {
+    "id": "C06",
+    "label": "Active Customers 2011",
+    "measure": "Active Customers",
+    "expected": 4214.0,
+    "tolerance": 0,
+    "kind": "count",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Active Customers], dim_date[year] = 2011))"
+  },
+  {
+    "id": "C07",
+    "label": "Average Order Value 2011",
+    "measure": "Average Order Value",
+    "expected": 519.7596972507271,
+    "tolerance": 0.01,
+    "kind": "gbp",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Average Order Value], dim_date[year] = 2011))"
+  },
+  {
+    "id": "C08",
+    "label": "Guest Revenue Share, all data",
+    "measure": "Guest Revenue Share",
+    "expected": 0.13109840354145844,
+    "tolerance": 1e-09,
+    "kind": "pct",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Guest Revenue Share]))"
+  },
+  {
+    "id": "C09",
+    "label": "Revenue, United Kingdom",
+    "measure": "Revenue",
+    "expected": 16801019.386,
+    "tolerance": 0.01,
+    "kind": "gbp",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Revenue], fact_sales[country] = \"United Kingdom\"))"
+  },
+  {
+    "id": "C10",
+    "label": "New Customers 2010",
+    "measure": "New Customers",
+    "expected": 3364.0,
+    "tolerance": 0,
+    "kind": "count",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([New Customers], dim_date[year] = 2010))"
+  },
+  {
+    "id": "C11",
+    "label": "New Customers Mar 2011",
+    "measure": "New Customers",
+    "expected": 179.0,
+    "tolerance": 0,
+    "kind": "count",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([New Customers], dim_date[year_month] = \"2011-03\"))"
+  },
+  {
+    "id": "C12",
+    "label": "Returning Customers Nov 2011",
+    "measure": "Returning Customers",
+    "expected": 1469.0,
+    "tolerance": 0,
+    "kind": "count",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Returning Customers], dim_date[year_month] = \"2011-11\"))"
+  },
+  {
+    "id": "C13",
+    "label": "Cancelled Value, all data",
+    "measure": "Cancelled Value",
+    "expected": 716462.57,
+    "tolerance": 0.01,
+    "kind": "gbp",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Cancelled Value]))"
+  },
+  {
+    "id": "C14",
+    "label": "Customers",
+    "measure": "Customers",
+    "expected": 5852.0,
+    "tolerance": 0,
+    "kind": "count",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Customers]))"
+  },
+  {
+    "id": "C15",
+    "label": "Repeat Customer Rate",
+    "measure": "Repeat Customer Rate",
+    "expected": 0.7235133287764867,
+    "tolerance": 1e-09,
+    "kind": "pct",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Repeat Customer Rate]))"
+  },
+  {
+    "id": "C16",
+    "label": "Net Customer Revenue",
+    "measure": "Net Customer Revenue",
+    "expected": 16361548.297,
+    "tolerance": 0.01,
+    "kind": "gbp",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Net Customer Revenue]))"
+  },
+  {
+    "id": "C17",
+    "label": "Segment Customers (active 365 days)",
+    "measure": "Segment Customers",
+    "expected": 4261.0,
+    "tolerance": 0,
+    "kind": "count",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Segment Customers]))"
+  },
+  {
+    "id": "C18",
+    "label": "Segment Net Revenue 365, all",
+    "measure": "Segment Net Revenue 365",
+    "expected": 7968120.05,
+    "tolerance": 0.01,
+    "kind": "gbp",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Segment Net Revenue 365]))"
+  },
+  {
+    "id": "C19",
+    "label": "Segment Revenue Share, Champions",
+    "measure": "Segment Revenue Share",
+    "expected": 0.683942,
+    "tolerance": 1e-06,
+    "kind": "pct6",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Segment Revenue Share], dim_customer[rfm_segment] = \"1 Champions\"))"
+  },
+  {
+    "id": "C20",
+    "label": "Segment Customers, At risk",
+    "measure": "Segment Customers",
+    "expected": 645.0,
+    "tolerance": 0,
+    "kind": "count",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Segment Customers], dim_customer[rfm_segment] = \"4 At risk\"))"
+  },
+  {
+    "id": "C21",
+    "label": "Retention M1",
+    "measure": "Retention M1",
+    "expected": 0.20973942759504485,
+    "tolerance": 1e-09,
+    "kind": "pct",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Retention M1]))"
+  },
+  {
+    "id": "C22",
+    "label": "Retention M3",
+    "measure": "Retention M3",
+    "expected": 0.21085888134799907,
+    "tolerance": 1e-09,
+    "kind": "pct",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Retention M3]))"
+  },
+  {
+    "id": "C23",
+    "label": "Retention M6",
+    "measure": "Retention M6",
+    "expected": 0.1844831943391458,
+    "tolerance": 1e-09,
+    "kind": "pct",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Retention M6]))"
+  },
+  {
+    "id": "C24",
+    "label": "Retention M12",
+    "measure": "Retention M12",
+    "expected": 0.1843065693430657,
+    "tolerance": 1e-09,
+    "kind": "pct",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Retention M12]))"
+  },
+  {
+    "id": "C25",
+    "label": "Scored Customers",
+    "measure": "Scored Customers",
+    "expected": 4261.0,
+    "tolerance": 0,
+    "kind": "count",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Scored Customers]))"
+  },
+  {
+    "id": "C26",
+    "label": "High Risk Customers",
+    "measure": "High Risk Customers",
+    "expected": 2510.0,
+    "tolerance": 0,
+    "kind": "count",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([High Risk Customers]))"
+  },
+  {
+    "id": "C27",
+    "label": "Revenue at Risk (estimate), all",
+    "measure": "Revenue at Risk (estimate)",
+    "expected": 502000.9941456879,
+    "tolerance": 0.01,
+    "kind": "gbp",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Revenue at Risk (estimate)]))"
+  },
+  {
+    "id": "C28",
+    "label": "Average Churn Probability",
+    "measure": "Average Churn Probability",
+    "expected": 0.5979893384349219,
+    "tolerance": 1e-09,
+    "kind": "pct",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([Average Churn Probability]))"
+  },
+  {
+    "id": "C29",
+    "label": "ROC AUC, logistic regression",
+    "measure": "ROC AUC",
+    "expected": 0.7690271540761138,
+    "tolerance": 1e-09,
+    "kind": "pct",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([ROC AUC], CONTAINSSTRING(model_performance[model], \"M1\")))"
+  },
+  {
+    "id": "C30",
+    "label": "ROC AUC, RFM baseline",
+    "measure": "ROC AUC",
+    "expected": 0.766491029418703,
+    "tolerance": 1e-09,
+    "kind": "pct",
+    "dax": "EVALUATE ROW(\"v\", CALCULATE([ROC AUC], CONTAINSSTRING(model_performance[model], \"B2\")))"
+  }
+]

@@ -1,0 +1,26 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DataFolder", "fact_sales", "fact_cancellations", "dim_date", "dim_product", "dim_customer", "cohort_retention", "model_performance", "churn_by_frequency_band", "calibration_deciles", "_Measures"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table fact_sales
+ref table fact_cancellations
+ref table dim_date
+ref table dim_product
+ref table dim_customer
+ref table cohort_retention
+ref table model_performance
+ref table churn_by_frequency_band
+ref table calibration_deciles
+ref table _Measures
+
+ref cultureInfo en-US

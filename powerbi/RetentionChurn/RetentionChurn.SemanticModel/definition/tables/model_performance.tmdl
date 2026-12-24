@@ -1,0 +1,51 @@
+table model_performance
+
+	column model
+		dataType: string
+		summarizeBy: none
+		sourceColumn: model
+
+	column roc_auc
+		dataType: double
+		summarizeBy: none
+		sourceColumn: roc_auc
+
+	column pr_auc
+		dataType: double
+		summarizeBy: none
+		sourceColumn: pr_auc
+
+	column lift_top20
+		dataType: double
+		summarizeBy: none
+		sourceColumn: lift_top20
+
+	column recall_top20
+		dataType: double
+		summarizeBy: none
+		sourceColumn: recall_top20
+
+	column precision_top20
+		dataType: double
+		summarizeBy: none
+		sourceColumn: precision_top20
+
+	column brier
+		dataType: double
+		summarizeBy: none
+		sourceColumn: brier
+
+	column log_loss
+		dataType: double
+		summarizeBy: none
+		sourceColumn: log_loss
+
+	partition model_performance = m
+		mode: import
+		source =
+				// model_performance: source data/processed/model_performance.parquet (column types are preserved from Parquet)
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "model_performance.parquet"))
+				in
+				    Source
+
