@@ -1,0 +1,90 @@
+{
+  "definition": "No order in the 90 days after the snapshot; eligible = ordered in the 365 days before",
+  "train_snapshots": [
+    "2010-12-01",
+    "2011-01-01",
+    "2011-02-01",
+    "2011-03-01",
+    "2011-04-01",
+    "2011-05-01",
+    "2011-06-01"
+  ],
+  "test_snapshot": "2011-09-01",
+  "train_rows": 29893,
+  "train_churn_rate": 0.6429264376275382,
+  "test_rows": 4319,
+  "test_churn_rate": 0.5047464690900672,
+  "selected_model": "M1",
+  "selected_params": {
+    "C": 10.0
+  },
+  "auc_gain_vs_recency_ci95": [
+    0.05014134374772693,
+    0.0717792951761067
+  ],
+  "auc_gain_vs_rfm_ci95": [
+    -0.0015614602476696244,
+    0.006710496191587736
+  ],
+  "selected_auc_ci95": [
+    0.7547479685715835,
+    0.7823487709730695
+  ],
+  "calibration_note": "Predicted churn runs above observed on the test window (Sep-Nov, peak season); use scores to rank customers, not as exact probabilities.",
+  "recency_rule": {
+    "threshold_days": 75,
+    "accuracy": 0.6547811993517018,
+    "precision": 0.6312380952380953,
+    "recall": 0.7600917431192661
+  },
+  "chi2_orders_band": {
+    "chi2": 863.5430837853735,
+    "dof": 4,
+    "p_value": 1.3190480248257247e-185
+  },
+  "scored_customers": 4261,
+  "scored_high_risk": 2510,
+  "revenue_at_risk_estimate_total": 502000.99414568715,
+  "performance": [
+    {
+      "model": "B1 Recency rule (days since last order)",
+      "roc_auc": 0.7074599722926345,
+      "pr_auc": 0.677975489650448,
+      "lift_top20": 1.4239822247706422,
+      "recall_top20": 0.2848623853211009,
+      "precision_top20": 0.71875,
+      "brier": NaN,
+      "log_loss": NaN
+    },
+    {
+      "model": "B2 RFM score",
+      "roc_auc": 0.766491029418703,
+      "pr_auc": 0.7243207197857349,
+      "lift_top20": 1.524876295446823,
+      "recall_top20": 0.30504587155963303,
+      "precision_top20": 0.7696759259259259,
+      "brier": NaN,
+      "log_loss": NaN
+    },
+    {
+      "model": "M1 Logistic regression (C=10)",
+      "roc_auc": 0.7690271540761138,
+      "pr_auc": 0.7356544662963378,
+      "lift_top20": 1.5202902013251784,
+      "recall_top20": 0.30412844036697245,
+      "precision_top20": 0.7673611111111112,
+      "brier": 0.21961822755907823,
+      "log_loss": 0.6350551648130878
+    },
+    {
+      "model": "M2 Gradient boosting (lr=0.1, leaves=31)",
+      "roc_auc": 0.74695690775506,
+      "pr_auc": 0.7101526847240284,
+      "lift_top20": 1.4537918365613318,
+      "recall_top20": 0.2908256880733945,
+      "precision_top20": 0.7337962962962963,
+      "brier": 0.22443030502653197,
+      "log_loss": 0.6622804674706755
+    }
+  ]
+}
