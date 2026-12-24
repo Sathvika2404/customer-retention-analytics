@@ -1,0 +1,764 @@
+{
+  "generated_by": "python/run_pipeline.py",
+  "source": "Chen, D. (2012). Online Retail II. UCI Machine Learning Repository. doi:10.24432/C5CG6D. CC BY 4.0",
+  "downloaded_at": "2026-12-24T01:15:02+00:00",
+  "data_profile": {
+    "raw_rows": 1067371,
+    "staged_rows": 1033036,
+    "fact_sales_rows": 1003357,
+    "customers": 5852,
+    "orders": 39516,
+    "known_customer_orders": 36594,
+    "products": 4725,
+    "countries": 41,
+    "revenue_total": 19643861.637,
+    "revenue_known_customers": 17068582.737,
+    "first_date": "2009-12-01",
+    "last_date": "2011-12-09"
+  },
+  "monthly": [
+    {
+      "month": "2009-12-01",
+      "revenue": 797901.16,
+      "orders": 1666,
+      "active_customers": 951,
+      "new_customers": 951,
+      "returning_customers": 0,
+      "avg_order_value": 478.93,
+      "guest_revenue_share": 0.150376,
+      "is_partial_month": false,
+      "is_first_month": true
+    },
+    {
+      "month": "2010-01-01",
+      "revenue": 612297.422,
+      "orders": 1049,
+      "active_customers": 701,
+      "new_customers": 368,
+      "returning_customers": 333,
+      "avg_order_value": 583.7,
+      "guest_revenue_share": 0.128344,
+      "is_partial_month": false,
+      "is_first_month": false
+    },
+    {
+      "month": "2010-02-01",
+      "revenue": 537909.676,
+      "orders": 1189,
+      "active_customers": 771,
+      "new_customers": 375,
+      "returning_customers": 396,
+      "avg_order_value": 452.41,
+      "guest_revenue_share": 0.07431,
+      "is_partial_month": false,
+      "is_first_month": false
+    },
+    {
+      "month": "2010-03-01",
+      "revenue": 761705.981,
+      "orders": 1647,
+      "active_customers": 1051,
+      "new_customers": 441,
+      "returning_customers": 610,
+      "avg_order_value": 462.48,
+      "guest_revenue_share": 0.125681,
+      "is_partial_month": false,
+      "is_first_month": false
+    },
+    {
+      "month": "2010-04-01",
+      "revenue": 646340.932,
+      "orders": 1435,
+      "active_customers": 939,
+      "new_customers": 294,
+      "returning_customers": 645,
+      "avg_order_value": 450.41,
+      "guest_revenue_share": 0.094708,
+      "is_partial_month": false,
+      "is_first_month": false
+    },
+    {
+      "month": "2010-05-01",
+      "revenue": 643492.03,
+      "orders": 1484,
+      "active_customers": 965,
+      "new_customers": 255,
+      "returning_customers": 710,
+      "avg_order_value": 433.62,
+      "guest_revenue_share": 0.078879,
+      "is_partial_month": false,
+      "is_first_month": false
+    },
+    {
+      "month": "2010-06-01",
+      "revenue": 696583.19,
+      "orders": 1612,
+      "active_customers": 1034,
+      "new_customers": 267,
+      "returning_customers": 767,
+      "avg_order_value": 432.12,
+      "guest_revenue_share": 0.097295,
+      "is_partial_month": false,
+      "is_first_month": false
+    },
+    {
+      "month": "2010-07-01",
+      "revenue": 632994.32,
+      "orders": 1507,
+      "active_customers": 924,
+      "new_customers": 185,
+      "returning_customers": 739,
+      "avg_order_value": 420.04,
+      "guest_revenue_share": 0.081369,
+      "is_partial_month": false,
+      "is_first_month": false
+    },
+    {
+      "month": "2010-08-01",
+      "revenue": 674037.72,
+      "orders": 1402,
+      "active_customers": 910,
+      "new_customers": 163,
+      "returning_customers": 747,
+      "avg_order_value": 480.77,
+      "guest_revenue_share": 0.117911,
+      "is_partial_month": false,
+      "is_first_month": false
+    },
+    {
+      "month": "2010-09-01",
+      "revenue": 869243.121,
+      "orders": 1789,
+      "active_customers": 1136,
+      "new_customers": 239,
+      "returning_customers": 897,
+      "avg_order_value": 485.88,
+      "guest_revenue_share": 0.07328,
+      "is_partial_month": false,
+      "is_first_month": false
+    },
+    {
+      "month": "2010-10-01",
+      "revenue": 1094435.98,
+      "orders": 2244,
+      "active_customers": 1492,
+      "new_customers": 375,
+      "returning_customers": 1117,
+      "avg_order_value": 487.72,
+      "guest_revenue_share": 0.075714,
+      "is_partial_month": false,
+      "is_first_month": false
+    },
+    {
+      "month": "2010-11-01",
+      "revenue": 1429700.782,
+      "orders": 2719,
+      "active_customers": 1606,
+      "new_customers": 326,
+      "returning_customers": 1280,
+      "avg_order_value": 525.82,
+      "guest_revenue_share": 0.191454,
+      "is_partial_month": false,
+      "is_first_month": false
+    },
+    {
+      "month": "2010-12-01",
+      "revenue": 775638.36,
+      "orders": 1550,
+      "active_customers": 884,
+      "new_customers": 76,
+      "returning_customers": 808,
+      "avg_order_value": 500.41,
+      "guest_revenue_share": 0.27131,
+      "is_partial_month": false,
+      "is_first_month": false
+    },
+    {
+      "month": "2011-01-01",
+      "revenue": 670380.24,
+      "orders": 1081,
+      "active_customers": 739,
+      "new_customers": 72,
+      "returning_customers": 667,
+      "avg_order_value": 620.15,
+      "guest_revenue_share": 0.160651,
+      "is_partial_month": false,
+      "is_first_month": false
+    },
+    {
+      "month": "2011-02-01",
+      "revenue": 507799.87,
+      "orders": 1093,
+      "active_customers": 757,
+      "new_customers": 125,
+      "returning_customers": 632,
+      "avg_order_value": 464.59,
+      "guest_revenue_share": 0.129,
+      "is_partial_month": false,
+      "is_first_month": false
+    },
+    {
+      "month": "2011-03-01",
+      "revenue": 689833.51,
+      "orders": 1440,
+      "active_customers": 973,
+      "new_customers": 179,
+      "returning_customers": 794,
+      "avg_order_value": 479.05,
+      "guest_revenue_share": 0.15466,
+      "is_partial_month": false,
+      "is_first_month": false
+    },
+    {
+      "month": "2011-04-01",
+      "revenue": 515377.991,
+      "orders": 1235,
+      "active_customers": 853,
+      "new_customers": 106,
+      "returning_customers": 747,
+      "avg_order_value": 417.31,
+      "guest_revenue_share": 0.118238,
+      "is_partial_month": false,
+      "is_first_month": false
+    },
+    {
+      "month": "2011-05-01",
+      "revenue": 739953.0,
+      "orders": 1668,
+      "active_customers": 1054,
+      "new_customers": 111,
+      "returning_customers": 943,
+      "avg_order_value": 443.62,
+      "guest_revenue_share": 0.109075,
+      "is_partial_month": false,
+      "is_first_month": false
+    },
+    {
+      "month": "2011-06-01",
+      "revenue": 737558.98,
+      "orders": 1525,
+      "active_customers": 990,
+      "new_customers": 108,
+      "returning_customers": 882,
+      "avg_order_value": 483.65,
+      "guest_revenue_share": 0.114288,
+      "is_partial_month": false,
+      "is_first_month": false
+    },
+    {
+      "month": "2011-07-01",
+      "revenue": 688219.341,
+      "orders": 1452,
+      "active_customers": 946,
+      "new_customers": 101,
+      "returning_customers": 845,
+      "avg_order_value": 473.98,
+      "guest_revenue_share": 0.140385,
+      "is_partial_month": false,
+      "is_first_month": false
+    },
+    {
+      "month": "2011-08-01",
+      "revenue": 724216.5,
+      "orders": 1339,
+      "active_customers": 933,
+      "new_customers": 107,
+      "returning_customers": 826,
+      "avg_order_value": 540.86,
+      "guest_revenue_share": 0.12248,
+      "is_partial_month": false,
+      "is_first_month": false
+    },
+    {
+      "month": "2011-09-01",
+      "revenue": 1028320.381,
+      "orders": 1818,
+      "active_customers": 1259,
+      "new_customers": 188,
+      "returning_customers": 1071,
+      "avg_order_value": 565.63,
+      "guest_revenue_share": 0.087101,
+      "is_partial_month": false,
+      "is_first_month": false
+    },
+    {
+      "month": "2011-10-01",
+      "revenue": 1103314.25,
+      "orders": 2005,
+      "active_customers": 1361,
+      "new_customers": 221,
+      "returning_customers": 1140,
+      "avg_order_value": 550.28,
+      "guest_revenue_share": 0.091531,
+      "is_partial_month": false,
+      "is_first_month": false
+    },
+    {
+      "month": "2011-11-01",
+      "revenue": 1452115.98,
+      "orders": 2751,
+      "active_customers": 1660,
+      "new_customers": 191,
+      "returning_customers": 1469,
+      "avg_order_value": 527.85,
+      "guest_revenue_share": 0.217326,
+      "is_partial_month": false,
+      "is_first_month": false
+    },
+    {
+      "month": "2011-12-01",
+      "revenue": 614490.92,
+      "orders": 816,
+      "active_customers": 614,
+      "new_customers": 28,
+      "returning_customers": 586,
+      "avg_order_value": 753.05,
+      "guest_revenue_share": 0.166419,
+      "is_partial_month": true,
+      "is_first_month": false
+    }
+  ],
+  "cohort_retention_m1_m3_m6_m12": [
+    {
+      "months_since": 1,
+      "weighted_retention": 0.209739,
+      "cohorts": 22
+    },
+    {
+      "months_since": 3,
+      "weighted_retention": 0.210859,
+      "cohorts": 20
+    },
+    {
+      "months_since": 6,
+      "weighted_retention": 0.184483,
+      "cohorts": 17
+    },
+    {
+      "months_since": 12,
+      "weighted_retention": 0.184307,
+      "cohorts": 11
+    }
+  ],
+  "interpurchase": [
+    {
+      "repeat_orders": 27026,
+      "p50_days": 32.0,
+      "p75_days": 70.0,
+      "p90_days": 148.0,
+      "share_within_30": 0.490454,
+      "share_within_60": 0.708429,
+      "share_within_90": 0.805965,
+      "share_within_180": 0.927366
+    }
+  ],
+  "segments": [
+    {
+      "segment": "1 Champions",
+      "customers": 1094,
+      "customer_share": 0.256747,
+      "revenue_365": 5449732.8,
+      "revenue_share": 0.683942,
+      "median_recency_days": 10.0,
+      "avg_orders": 9.74,
+      "avg_revenue": 4981.47
+    },
+    {
+      "segment": "2 Loyal",
+      "customers": 817,
+      "customer_share": 0.191739,
+      "revenue_365": 1133511.55,
+      "revenue_share": 0.142256,
+      "median_recency_days": 37.0,
+      "avg_orders": 3.61,
+      "avg_revenue": 1387.41
+    },
+    {
+      "segment": "3 New or promising",
+      "customers": 312,
+      "customer_share": 0.073222,
+      "revenue_365": 90354.67,
+      "revenue_share": 0.01134,
+      "median_recency_days": 18.0,
+      "avg_orders": 1.2,
+      "avg_revenue": 289.6
+    },
+    {
+      "segment": "4 At risk",
+      "customers": 645,
+      "customer_share": 0.151373,
+      "revenue_365": 804520.43,
+      "revenue_share": 0.100967,
+      "median_recency_days": 121.0,
+      "avg_orders": 3.3,
+      "avg_revenue": 1247.32
+    },
+    {
+      "segment": "5 Needs attention",
+      "customers": 334,
+      "customer_share": 0.078385,
+      "revenue_365": 122251.94,
+      "revenue_share": 0.015343,
+      "median_recency_days": 51.0,
+      "avg_orders": 1.1,
+      "avg_revenue": 366.02
+    },
+    {
+      "segment": "6 Hibernating",
+      "customers": 1059,
+      "customer_share": 0.248533,
+      "revenue_365": 367748.66,
+      "revenue_share": 0.046152,
+      "median_recency_days": 211.0,
+      "avg_orders": 1.09,
+      "avg_revenue": 347.26
+    }
+  ],
+  "customer_value_by_early_repeat": [
+    {
+      "early_behaviour": "Second order within 90 days",
+      "customers": 1350,
+      "avg_revenue_12m": 2538.97,
+      "median_revenue_12m": 1439.67,
+      "avg_orders_12m": 6.27
+    },
+    {
+      "early_behaviour": "No second order within 90 days",
+      "customers": 1938,
+      "avg_revenue_12m": 816.76,
+      "median_revenue_12m": 425.71,
+      "avg_orders_12m": 2.14
+    }
+  ],
+  "value_concentration": [
+    {
+      "customer_group": "Top 1%",
+      "revenue_share": 0.310543
+    },
+    {
+      "customer_group": "Top 10%",
+      "revenue_share": 0.632379
+    },
+    {
+      "customer_group": "Top 20%",
+      "revenue_share": 0.767647
+    },
+    {
+      "customer_group": "Bottom 50%",
+      "revenue_share": 0.0657
+    },
+    {
+      "customer_group": "One-order customers (share of customers)",
+      "revenue_share": 0.276487
+    }
+  ],
+  "countries_top10": [
+    {
+      "country": "United Kingdom",
+      "customers": 5334,
+      "revenue": 13663907.446,
+      "revenue_share": 0.835123,
+      "repeat_customer_rate": 0.725159
+    },
+    {
+      "country": "EIRE",
+      "customers": 3,
+      "revenue": 567577.15,
+      "revenue_share": 0.03469,
+      "repeat_customer_rate": 1.0
+    },
+    {
+      "country": "Netherlands",
+      "customers": 22,
+      "revenue": 546095.43,
+      "revenue_share": 0.033377,
+      "repeat_customer_rate": 0.681818
+    },
+    {
+      "country": "Germany",
+      "customers": 106,
+      "revenue": 374476.461,
+      "revenue_share": 0.022888,
+      "repeat_customer_rate": 0.783019
+    },
+    {
+      "country": "France",
+      "customers": 93,
+      "revenue": 292026.47,
+      "revenue_share": 0.017848,
+      "repeat_customer_rate": 0.709677
+    },
+    {
+      "country": "Australia",
+      "customers": 14,
+      "revenue": 166934.93,
+      "revenue_share": 0.010203,
+      "repeat_customer_rate": 0.642857
+    },
+    {
+      "country": "Switzerland",
+      "customers": 22,
+      "revenue": 94240.41,
+      "revenue_share": 0.00576,
+      "repeat_customer_rate": 0.863636
+    },
+    {
+      "country": "Sweden",
+      "customers": 19,
+      "revenue": 84071.17,
+      "revenue_share": 0.005138,
+      "repeat_customer_rate": 0.421053
+    },
+    {
+      "country": "Spain",
+      "customers": 35,
+      "revenue": 83443.89,
+      "revenue_share": 0.0051,
+      "repeat_customer_rate": 0.685714
+    },
+    {
+      "country": "Denmark",
+      "customers": 10,
+      "revenue": 63147.25,
+      "revenue_share": 0.003859,
+      "repeat_customer_rate": 0.9
+    }
+  ],
+  "risk_bands": [
+    {
+      "risk_band": "High (>60%)",
+      "customers": 2510,
+      "revenue_365": 1183911.68,
+      "revenue_at_risk_estimate": 212943.75
+    },
+    {
+      "risk_band": "Low (<30%)",
+      "customers": 673,
+      "revenue_365": 5047917.78,
+      "revenue_at_risk_estimate": 101853.36
+    },
+    {
+      "risk_band": "Medium (30-60%)",
+      "customers": 1078,
+      "revenue_365": 1736290.59,
+      "revenue_at_risk_estimate": 187203.89
+    }
+  ],
+  "model": {
+    "definition": "No order in the 90 days after the snapshot; eligible = ordered in the 365 days before",
+    "train_snapshots": [
+      "2010-12-01",
+      "2011-01-01",
+      "2011-02-01",
+      "2011-03-01",
+      "2011-04-01",
+      "2011-05-01",
+      "2011-06-01"
+    ],
+    "test_snapshot": "2011-09-01",
+    "train_rows": 29893,
+    "train_churn_rate": 0.6429264376275382,
+    "test_rows": 4319,
+    "test_churn_rate": 0.5047464690900672,
+    "selected_model": "M1",
+    "selected_params": {
+      "C": 10.0
+    },
+    "auc_gain_vs_recency_ci95": [
+      0.05014134374772693,
+      0.0717792951761067
+    ],
+    "auc_gain_vs_rfm_ci95": [
+      -0.0015614602476696244,
+      0.006710496191587736
+    ],
+    "selected_auc_ci95": [
+      0.7547479685715835,
+      0.7823487709730695
+    ],
+    "calibration_note": "Predicted churn runs above observed on the test window (Sep-Nov, peak season); use scores to rank customers, not as exact probabilities.",
+    "recency_rule": {
+      "threshold_days": 75,
+      "accuracy": 0.6547811993517018,
+      "precision": 0.6312380952380953,
+      "recall": 0.7600917431192661
+    },
+    "chi2_orders_band": {
+      "chi2": 863.5430837853735,
+      "dof": 4,
+      "p_value": 1.3190480248257247e-185
+    },
+    "scored_customers": 4261,
+    "scored_high_risk": 2510,
+    "revenue_at_risk_estimate_total": 502000.99414568715,
+    "performance": [
+      {
+        "model": "B1 Recency rule (days since last order)",
+        "roc_auc": 0.7074599722926345,
+        "pr_auc": 0.677975489650448,
+        "lift_top20": 1.4239822247706422,
+        "recall_top20": 0.2848623853211009,
+        "precision_top20": 0.71875,
+        "brier": NaN,
+        "log_loss": NaN
+      },
+      {
+        "model": "B2 RFM score",
+        "roc_auc": 0.766491029418703,
+        "pr_auc": 0.7243207197857349,
+        "lift_top20": 1.524876295446823,
+        "recall_top20": 0.30504587155963303,
+        "precision_top20": 0.7696759259259259,
+        "brier": NaN,
+        "log_loss": NaN
+      },
+      {
+        "model": "M1 Logistic regression (C=10)",
+        "roc_auc": 0.7690271540761138,
+        "pr_auc": 0.7356544662963378,
+        "lift_top20": 1.5202902013251784,
+        "recall_top20": 0.30412844036697245,
+        "precision_top20": 0.7673611111111112,
+        "brier": 0.21961822755907823,
+        "log_loss": 0.6350551648130878
+      },
+      {
+        "model": "M2 Gradient boosting (lr=0.1, leaves=31)",
+        "roc_auc": 0.74695690775506,
+        "pr_auc": 0.7101526847240284,
+        "lift_top20": 1.4537918365613318,
+        "recall_top20": 0.2908256880733945,
+        "precision_top20": 0.7337962962962963,
+        "brier": 0.22443030502653197,
+        "log_loss": 0.6622804674706755
+      }
+    ]
+  },
+  "validation": [
+    {
+      "check_name": "raw rows = staged + sheet overlap + exact duplicates",
+      "severity": "error",
+      "failures": 0
+    },
+    {
+      "check_name": "sheet overlap rows are exact copies of first-sheet rows",
+      "severity": "error",
+      "failures": 0
+    },
+    {
+      "check_name": "no NULL invoice, stock code, date, quantity or price",
+      "severity": "error",
+      "failures": 0
+    },
+    {
+      "check_name": "dates within 2009-12-01 and 2011-12-09",
+      "severity": "error",
+      "failures": 0
+    },
+    {
+      "check_name": "fact_sales line_id unique",
+      "severity": "error",
+      "failures": 0
+    },
+    {
+      "check_name": "fact_sales has only positive quantity and price",
+      "severity": "error",
+      "failures": 0
+    },
+    {
+      "check_name": "fact_sales revenue = qualifying staged lines (to the penny)",
+      "severity": "error",
+      "failures": 0
+    },
+    {
+      "check_name": "every fact stock_code in dim_product",
+      "severity": "error",
+      "failures": 0
+    },
+    {
+      "check_name": "every known fact customer in dim_customer",
+      "severity": "error",
+      "failures": 0
+    },
+    {
+      "check_name": "dim_customer customer_id unique",
+      "severity": "error",
+      "failures": 0
+    },
+    {
+      "check_name": "every fact date in dim_date",
+      "severity": "error",
+      "failures": 0
+    },
+    {
+      "check_name": "customer_orders revenue = known-customer fact revenue",
+      "severity": "error",
+      "failures": 0
+    },
+    {
+      "check_name": "a01 monthly revenue sums to fact revenue",
+      "severity": "error",
+      "failures": 0
+    },
+    {
+      "check_name": "a01 new customers sum to dim_customer rows",
+      "severity": "error",
+      "failures": 0
+    },
+    {
+      "check_name": "a02 month-0 retention is 100% for every cohort",
+      "severity": "error",
+      "failures": 0
+    },
+    {
+      "check_name": "a04 RFM covers every customer active in the last 365 days",
+      "severity": "error",
+      "failures": 0
+    },
+    {
+      "check_name": "a05 segment customers sum to a04 rows",
+      "severity": "error",
+      "failures": 0
+    },
+    {
+      "check_name": "DQ sheet-overlap rows removed (1-9 Dec 2010 in both sheets)",
+      "severity": "warn",
+      "failures": 22523
+    },
+    {
+      "check_name": "DQ exact duplicate rows removed",
+      "severity": "warn",
+      "failures": 11812
+    },
+    {
+      "check_name": "DQ staged lines with no customer ID (guest checkout)",
+      "severity": "warn",
+      "failures": 235151
+    },
+    {
+      "check_name": "DQ cancellation lines (invoice starts with C)",
+      "severity": "warn",
+      "failures": 19104
+    },
+    {
+      "check_name": "DQ non-product lines (postage, fees, manual adjustments, vouchers, tests)",
+      "severity": "warn",
+      "failures": 5801
+    },
+    {
+      "check_name": "DQ non-cancelled lines with quantity <= 0 or price <= 0",
+      "severity": "warn",
+      "failures": 6019
+    },
+    {
+      "check_name": "DQ product codes that appeared in two letter cases (upper-cased in staging)",
+      "severity": "warn",
+      "failures": 172
+    },
+    {
+      "check_name": "DQ bad-debt adjustment invoices (start with A)",
+      "severity": "warn",
+      "failures": 6
+    }
+  ]
+}

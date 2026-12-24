@@ -1,0 +1,26 @@
+check_name,severity,failures
+raw rows = staged + sheet overlap + exact duplicates,error,0
+sheet overlap rows are exact copies of first-sheet rows,error,0
+"no NULL invoice, stock code, date, quantity or price",error,0
+dates within 2009-12-01 and 2011-12-09,error,0
+fact_sales line_id unique,error,0
+fact_sales has only positive quantity and price,error,0
+fact_sales revenue = qualifying staged lines (to the penny),error,0
+every fact stock_code in dim_product,error,0
+every known fact customer in dim_customer,error,0
+dim_customer customer_id unique,error,0
+every fact date in dim_date,error,0
+customer_orders revenue = known-customer fact revenue,error,0
+a01 monthly revenue sums to fact revenue,error,0
+a01 new customers sum to dim_customer rows,error,0
+a02 month-0 retention is 100% for every cohort,error,0
+a04 RFM covers every customer active in the last 365 days,error,0
+a05 segment customers sum to a04 rows,error,0
+DQ sheet-overlap rows removed (1-9 Dec 2010 in both sheets),warn,22523
+DQ exact duplicate rows removed,warn,11812
+DQ staged lines with no customer ID (guest checkout),warn,235151
+DQ cancellation lines (invoice starts with C),warn,19104
+"DQ non-product lines (postage, fees, manual adjustments, vouchers, tests)",warn,5801
+DQ non-cancelled lines with quantity <= 0 or price <= 0,warn,6019
+DQ product codes that appeared in two letter cases (upper-cased in staging),warn,172
+DQ bad-debt adjustment invoices (start with A),warn,6

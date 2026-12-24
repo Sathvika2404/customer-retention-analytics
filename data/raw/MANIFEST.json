@@ -1,0 +1,13 @@
+{
+  "downloaded_at": "2026-12-24T01:15:02+00:00",
+  "source": "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip",
+  "doi": "10.24432/C5CG6D",
+  "license": "CC BY 4.0",
+  "zip_sha256": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+  "csv_sha256": "463efe1961047785f1e0f306cfc643c2f8cb635682bb450d34d3aa0bd7d0fd31",
+  "sheets": {
+    "Year 2009-2010": 525461,
+    "Year 2010-2011": 541910
+  },
+  "rows": 1067371
+}

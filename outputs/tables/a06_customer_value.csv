@@ -1,0 +1,3 @@
+early_behaviour,customers,avg_revenue_12m,median_revenue_12m,avg_orders_12m
+Second order within 90 days,1350,2538.97,1439.67,6.27
+No second order within 90 days,1938,816.76,425.71,2.14
