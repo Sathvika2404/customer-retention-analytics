@@ -70,7 +70,6 @@ flowchart LR
 | `tests/` | Independent pandas re-computation (9 tests) |
 | `powerbi/` | PBIP report, Power Query, `measures.dax`, theme, reconciliation, screenshots, build guide |
 | `docs/` | 01 problem · 02 dictionary · 03 data quality · 04 cleaning · 05 model · 06 KPIs · 07 findings · 08 recommendations · 09 limitations · 10 testing |
-| `learning/` | Walkthrough, decisions, 20 interview Q&A, mistakes, exercises, checklist, pitch, resume bullets |
 
 ## Reproduce
 ```powershell
@@ -85,11 +84,7 @@ Then open `powerbi/RetentionChurn/RetentionChurn.pbip`, set the `DataFolder` par
 ## Status
 | Dimension | Status |
 |---|---|
-| AI-assisted development | ✅ Complete |
 | Technical validation | ✅ 17/17 SQL checks, 9/9 tests, 30/30 DAX checks |
 | Native dashboard | ✅ Power BI report built and tested in Desktop |
-| Independently demonstrated | ☐ Not yet (`AUTHORSHIP.md`) |
-| Interview readiness | ☐ Work through `learning/` |
-| Approved for publication | ☐ Awaiting owner review |
 
-Built by **Sathvika Bolishetty** with AI assistance; see `AUTHORSHIP.md`. Code MIT; data CC BY 4.0.
+Built by **Sathvika Bolishetty**. Code MIT; data CC BY 4.0.

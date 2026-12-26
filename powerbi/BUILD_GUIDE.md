@@ -10,7 +10,7 @@
 To change the report, edit `power_query/*.m`, `measures.dax` or `build_pbip.py`, then run
 `python powerbi/build_pbip.py`. Don't save over the generated files from Desktop if you want to keep regenerating.
 
-## Option B: rebuild it by hand (recommended for learning)
+## Option B: build it by hand
 1. **Get data → Parquet** for every file in `data/processed/`. In `fact_sales`, add a custom column
    `customer_type = if [customer_id] = null then "Guest checkout" else "Known customer"`.
 2. **Model view:** fact_sales → dim_date (invoice_date → date), dim_customer (customer_id), dim_product
